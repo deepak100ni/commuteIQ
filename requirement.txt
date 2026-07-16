@@ -1,0 +1,137 @@
+CommuteIQ Requirements
+
+Problem Statement
+AI-Powered Smart Commute and Traffic Forecasting System for Office
+
+Office commuters need a smarter way to plan daily travel because traffic, weather, road work, and peak-hour demand can change the best route before they leave. Normal map tools mainly help with current navigation, but office users also need advance commute forecasting, delay risk, route comparison, and simple guidance for when to leave.
+
+Objective
+Build an AI-driven commute assistant that combines maps, selected departure time, traffic prediction, weather impact, route scoring, proactive alerts, and natural-language insights to help users make smarter office travel decisions.
+
+Proposed Solution
+CommuteIQ provides a single web application where a user enters an origin, destination, and departure date/time. The system calculates multiple commute route options, predicts traffic delay for the selected time window, checks weather impact, ranks the best route, shows route details on a map, and provides alerts plus AI-assisted commute guidance.
+
+Current Solution Scope
+- React/Vite frontend for commute planning, map display, route cards, weather cards, alerts, and chat.
+- Express backend for commute forecast APIs, traffic prediction logic, weather integration, route scoring, alerts, and chat orchestration.
+- Google Maps JavaScript API for map rendering.
+- Google Places API for address suggestions.
+- Open-Meteo API for current and forecast weather.
+- GenAI Hub-compatible gateway for AI chat when LLM variables are configured.
+- Local fallback behavior for weather and chat when external services are unavailable.
+- Single-container production deployment where the backend serves the built frontend and API on port 3000.
+
+Functional Requirements
+
+1. Commute Input
+- The user must be able to enter an origin address.
+- The user must be able to enter a destination address.
+- The user must be able to select a departure date and time.
+- The system must resolve addresses into coordinates using Google Maps/Places or geocoding.
+- The system must preserve the selected local departure time consistently between local and deployed environments.
+
+2. Traffic Prediction
+- The system must predict commute traffic for the selected departure time.
+- The prediction must support future commute windows within the next 7 days.
+- The traffic model must consider departure time, weekday/weekend behavior, peak-hour bands, route distance, and route-specific risk.
+- The system must show congestion levels such as Low, Medium, and High.
+- The system must calculate traffic delay minutes for each route option.
+
+3. Weather Impact Analysis
+- The system must fetch current and forecast weather for the origin and destination.
+- The system must estimate delay impact from rain, fog, storms, poor visibility, or similar conditions.
+- The system must show weather impact separately for origin and destination when they are different locations.
+- The system must show one shared weather card when origin and destination are effectively the same location.
+- The system must provide fallback weather data if the weather provider is unavailable.
+
+4. Smart Route Recommendations
+- The system must generate multiple route options between origin and destination.
+- The system must compare route options by ETA, distance, traffic delay, weather delay, construction delay, congestion level, and delay risk.
+- The system must identify a best recommended route.
+- The system must show alternate routes so users can compare choices before leaving.
+- The system must display selected route details on the map through a route information window.
+
+5. Proactive Alerts and Insights
+- The system must generate commute alerts based on traffic, weather, route risk, and construction risk.
+- The alerts should be simple and actionable, such as leave-early guidance or route-risk warnings.
+- Example alert: Leave 20 minutes early due to expected congestion and rain.
+- Example alert: Avoid a high-risk route during the selected evening peak window.
+- The system must avoid repeating the same headline insight multiple times in the UI.
+
+6. AI Commute Assistant
+- The user must be able to ask commute-related questions through a chat panel.
+- The assistant must answer using the current commute context when available.
+- The assistant should discuss ETA, route choice, traffic, weather, alerts, and alternatives.
+- The assistant must not invent route names, incidents, traffic, or weather values that are not present in the commute context.
+- If LLM configuration is missing or unavailable, the system must return a useful fallback response.
+
+7. User Experience
+- The user should see current commute details and future forecast details clearly.
+- Current commute information should use the full available width.
+- Future forecast cards should use horizontal space and remain responsive across screen sizes.
+- The interface should support route comparison, weather review, alerts, map interaction, and chat without requiring a login.
+
+Expected Inputs
+- Origin address.
+- Destination address.
+- Origin latitude and longitude.
+- Destination latitude and longitude.
+- Departure date and time.
+- Optional user question for the commute assistant.
+
+Expected Outputs
+- Recommended route.
+- Alternate routes.
+- Estimated travel time.
+- Distance.
+- Traffic congestion level.
+- Traffic delay minutes.
+- Weather condition.
+- Weather impact minutes.
+- Construction delay risk.
+- Overall delay risk.
+- Proactive commute alerts.
+- Natural-language commute explanation.
+- Map route visualization.
+
+API Requirements
+- GET /api/health: confirm that the backend is running.
+- GET /api/commute: return the full commute forecast, recommended route, route alternatives, traffic, weather, alerts, and live summary.
+- GET /api/traffic: return traffic prediction for selected origin, destination, and departure time.
+- GET /api/weather: return current and forecast weather for a location.
+- GET /api/alerts: return route-aware commute alerts.
+- POST /api/chat: return context-aware commute assistant responses.
+- GET /api/config/status: show runtime configuration status such as whether the Google Maps key is configured.
+
+Environment Requirements
+- Frontend maps require VITE_GOOGLE_MAPS_API_KEY.
+- Google Maps JavaScript API must be enabled for the Maps key.
+- Google Places API must be enabled for address suggestions.
+- LLM chat requires LLM_GATEWAY_URL and LLM_API_KEY when GenAI Hub chat is enabled.
+- LLM_MODEL and LLM_TIMEOUT_MS should be configurable for chat behavior.
+- Local .env files must not be committed.
+- Production .env.production files must not be committed; use Docker build args or runtime environment variables for deployment.
+
+Deployment Requirements
+- The repository must include a Dockerfile at the root level.
+- The production application must run as one container.
+- The container must expose port 3000.
+- The Express backend must listen on port 3000 in production.
+- The backend must serve the built frontend from the same container.
+- The health endpoint must be available at /api/health.
+- The app must preserve the Semicolons portal app query parameter in frontend navigation and backend API calls.
+- Frontend static assets must remain loadable when the deployed URL contains the app query parameter.
+
+Non-Functional Requirements
+- The app should provide graceful fallback behavior when external services fail.
+- The app should avoid unnecessary production console logs.
+- The app should not hardcode private keys or credentials in source code.
+- The UI should remain responsive on desktop and mobile screens.
+- API responses should provide clear error messages for missing origin, destination, coordinates, or departure time.
+
+Current Limitations
+- The current implementation does not use a database.
+- Authentication is not implemented in the current version.
+- Traffic prediction is implemented through a selected-time scoring model, not through a paid real-time traffic provider.
+- Weather data uses Open-Meteo and local fallback behavior.
+- Google Maps and Places require a valid browser API key for the complete map and address experience.
