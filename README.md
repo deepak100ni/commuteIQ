@@ -234,6 +234,14 @@ LLM_TIMEOUT_MS=25000
 
 ### 3. Install Dependencies
 
+From the project root, install both apps:
+
+```bash
+npm run install:all
+```
+
+Or install each app separately.
+
 Backend:
 
 ```bash
@@ -249,6 +257,16 @@ npm install
 ```
 
 ### 4. Run the App
+
+From the project root, start both the backend API and frontend dev server:
+
+```bash
+npm run dev
+```
+
+The API runs on `http://localhost:3000`, and the frontend runs on `http://localhost:5173`.
+
+You can also start them manually in separate terminals.
 
 Start the backend API:
 
