@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="CommuteIQ">
+  <rect width="512" height="512" fill="#f7f8fa"/>
+  <circle cx="256" cy="256" r="196" fill="#ffffff"/>
+  <path d="M92 302c40-48 84-72 132-72 62 0 82 54 136 54 26 0 48-10 66-30" fill="none" stroke="#0891b2" stroke-width="26" stroke-linecap="round" stroke-dasharray="16 26"/>
+  <rect x="130" y="232" width="206" height="96" rx="30" fill="#ffffff" stroke="#0f172a" stroke-width="17"/>
+  <path d="M168 232l32-44h78l40 44" fill="#dff7fb" stroke="#0f172a" stroke-width="17" stroke-linejoin="round"/>
+  <circle cx="184" cy="338" r="26" fill="#0f172a"/>
+  <circle cx="302" cy="338" r="26" fill="#0f172a"/>
+  <circle cx="184" cy="338" r="11" fill="#f7f8fa"/>
+  <circle cx="302" cy="338" r="11" fill="#f7f8fa"/>
+  <path d="M396 296c0 42-52 88-52 88s-52-46-52-88a52 52 0 0 1 104 0Z" fill="#e11d48"/>
+  <circle cx="344" cy="296" r="17" fill="#ffffff"/>
+</svg>
